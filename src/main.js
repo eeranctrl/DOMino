@@ -18,15 +18,10 @@ const createElement = (tag, options = {}, childs = []) => {
   return element;
 };
 
-const createNewCard = (id) => {
-  const name = prompt('New name');
-
-  const newCard = new Card()
-};
-
 class Column {
   constructor(name) {
     this.name = name;
+    this.cards = [];
     this.#render();
   };
 
@@ -40,18 +35,28 @@ class Column {
     columnsList.append(this.columnsItem);
 
     this.cardCreateBtn.addEventListener('click', (event) => this.createCard());
+    this.columnsItem.addEventListener('dragover', (event) => {
+      event.preventDefault();
+    });
+    this.columnsItem.addEventListener('drop', (event) => {
+      event.preventDefault();
+      Card.dragged.parentNode.removeChild(Card.dragged);
+      this.cardsList.append(Card.dragged);
+    });
   };
 
   createCard() {
     const name = prompt('New Name');
-    const card = new Card(name, this.cardsList);
+    const card = new Card(name, this);
+    return card;
   };
 };
 
 class Card {
-  constructor(name, list) {
+  static dragged = null;
+  constructor(name, column) {
     this.name = name;
-    this.list = list;
+    this.column = column;
     this.#render();
   };
 
@@ -59,8 +64,17 @@ class Card {
     this.p = createElement('p', {textContent: this.name});
     this.input = createElement('input', {attributes: {type: 'checkbox'}});
     this.columnCard = createElement('div', {className: 'column__card'}, [this.input, this.p]);
-    this.columnCardItem = createElement('li', {className: 'column__card-item'}, [this.columnCard]);
-    this.list.append(this.columnCardItem);
+    this.columnCardItem = createElement('li', {className: 'column__card-item', attributes: {draggable: true}}, [this.columnCard]);
+    this.column.cardsList.append(this.columnCardItem);
+
+    this.columnCardItem.addEventListener('dragstart', (event) => {
+      console.log(event);
+      Card.dragged = event.target;
+    });
   };
+
+  remove() {
+    this.columnCardItem.parentNode.removeChild(this.columnCardItem);
+  }
 };
 
