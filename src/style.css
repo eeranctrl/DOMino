@@ -69,6 +69,10 @@ button:hover {
   border: none;
 }
 
+.card-done-state {
+  text-decoration: line-through;
+}
+
 .create-new-column {
   width: var(--column-width);
 }
