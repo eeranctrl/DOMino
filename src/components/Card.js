@@ -16,7 +16,10 @@ class Card {
     this.column.cardsList.append(this.columnCardItem);
 
     this.input.addEventListener('change', (event) => this.setChecked(event.target.checked));
-    this.columnCardItem.addEventListener('dragstart', (event) => Card.dragged = event.target);
+    this.columnCardItem.addEventListener('dragstart', (event) => {
+      // event.dataTransfer.effectAllowed = 'move';
+      Card.dragged = event.target;
+    });
   };
 
   setChecked(state) {
