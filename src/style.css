@@ -1,4 +1,6 @@
-:root {
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root { 
   --column-width: 300px
 }
 
@@ -8,8 +10,9 @@
 }
 
 body {
-  font-family: sans-serif;
+  font-family: "Montserrat", sans-serif;
   padding: 15px 15px;
+  background-color: #2A79B1;
 }
 
 ul {
@@ -33,14 +36,18 @@ button:hover {
   gap: 15px;
   width: var(--column-width);
   height: auto;
-  background-color: gainsboro;
-  padding: 15px 8px;
+  background-color: #141206;
+  padding: 15px 6px;
   border-radius: 10px;
+  color: #eee
 }
 
 .column__name {
   font-size: 16px;
   font-weight: 500;
+}
+.column__name p {
+  padding: 0 0 0 8px;
 }
 
 .column__cards-list {
@@ -52,21 +59,87 @@ button:hover {
 .column__card {
   display: flex;
   flex-direction: row;
-  background-color: gray;
+  align-items: center;
+  background-color: #1F2227;
   gap: 10px;
   padding: 15px;
   border-radius: 10px;
 }
 
 .column__card input {
+  appearance: none;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #eeeeee;
+  border-radius: 100%;
+  background-color: #eeeeee00;
+  color: #eee;
+  overflow: hidden;
+  cursor: pointer;
+}
+.column__card input:checked {
   border: none;
+  background-color: #82b536;
+}
+
+.column__card input::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 0px;
+  height: 0px;
+  font-size: 12px;
+  mask-image: url("images/check.svg");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  transition: 50ms;
+}
+
+.column__card input:checked::after {
+  width: 16px;
+  height: 16px;
+  background-color: #1F2227;
 }
 
 .column__create-btn {
-  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #C7CBCE;
+  width: 128px;
   height: 25px;
   border-radius: 10px;
   border: none;
+  background-color: #00000000;
+  font-size: 12px;
+  border-radius: 5px;
+  transition: 200ms;
+}
+.column__create-btn:hover {
+  background-color: #BFD4E4;
+  color:#ffffff;
+}
+.column__create-btn span {
+  display: inline-flex;
+  align-items: center;
+}
+.column__create-btn span::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  font-size: 12px;
+  mask-image: url("images/add.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  background-color: #C7CBCE;
+}
+.column__create-btn:hover span::after {
+  background-color: #FFFFFF;
 }
 
 .card-done-state {
@@ -74,5 +147,14 @@ button:hover {
 }
 
 .create-new-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: var(--column-width);
+  height: 24px;
+  font-size: 12px;
+  color: #FFFFFF;
+  background-color: #BFD4E419;
+  border: none;
+  border-radius: 5px;
 }
