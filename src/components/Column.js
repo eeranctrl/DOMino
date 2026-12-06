@@ -22,48 +22,53 @@ class Column {
     this.columnsItem = createElement('li', {className: 'columns__item'}, [this.columnContainer]);
     createColumn.before(this.columnsItem);
 
-    this.cardCreateBtn.addEventListener('click', (event) => this.createCard());
-    
-    const createPlaceholder = () => createElement('li', {className: 'placeholder'});
-    const movePlaceholder = (event) => {
-      event.preventDefault();
-      
-      const cards = this.cardsList;
-      const existingPlaceholder = document.querySelector('.placeholder');
-      
-      if (existingPlaceholder) {
-        const placeholderRect = Column.placeholder.getBoundingClientRect;
-        if (event.clientY >= placeholderRect.top && event.clientY <= placeholderRect.bottom) return;
-      };
-  
-      for (const card of cards.children) {
-        if (event.clientY <= card.getBoundingClientRect().bottom) {
-          if (card === Column.placeholder) return;
-          if (existingPlaceholder) existingPlaceholder.remove();
-          if (card === Card.dragged || card.previousElementSibling === Card.dragged) return;
-          card.before(Column.placeholder = createPlaceholder());
-          return;
-        };
-      };
-      if (cards.lastElementChild === Card.dragged) return;
-      if (existingPlaceholder) existingPlaceholder.remove();
-      cards.append(Column.placeholder = createPlaceholder());
-    };
-    this.columnsItem.addEventListener('dragover', (event) => movePlaceholder(event));
-    this.columnsItem.addEventListener('drop', (event) => {
-      event.preventDefault();
-      const existingPlaceholder = document.querySelector('.placeholder');
-      if (!existingPlaceholder) return;
-      Card.dragged.parentNode.removeChild(Card.dragged);
-      Column.placeholder.before(Card.dragged);
-      Column.placeholder.remove();
-    });
+    this.cardCreateBtn.addEventListener('click', () => this.createCard());
+    this.columnsItem.addEventListener('dragover', (event) => this.#movePlaceholder(event));
+    this.columnsItem.addEventListener('drop', (event) => this.#dropCard(event));
   };
 
   createCard() {
     const name = prompt('New Name');
     const card = new Card(name, this);
     return card;
+  };
+
+  #createPlaceholder() {
+    return createElement('li', {className: 'placeholder'});
+  };
+
+  #movePlaceholder(event) {
+    event.preventDefault();
+      
+    const cards = this.cardsList;
+    const existingPlaceholder = document.querySelector('.placeholder');
+    
+    if (existingPlaceholder) {
+      const placeholderRect = Column.placeholder.getBoundingClientRect;
+      if (event.clientY >= placeholderRect.top && event.clientY <= placeholderRect.bottom) return;
+    };
+
+    for (const card of cards.children) {
+      if (event.clientY <= card.getBoundingClientRect().bottom) {
+        if (card === Column.placeholder) return;
+        if (existingPlaceholder) existingPlaceholder.remove();
+        if (card === Card.dragged || card.previousElementSibling === Card.dragged) return;
+        card.before(Column.placeholder = this.#createPlaceholder());
+        return;
+      };
+    };
+    if (cards.lastElementChild === Card.dragged) return;
+    if (existingPlaceholder) existingPlaceholder.remove();
+    cards.append(Column.placeholder = this.#createPlaceholder());
+  };
+
+  #dropCard(event) {
+    event.preventDefault();
+    const existingPlaceholder = document.querySelector('.placeholder');
+    if (!existingPlaceholder) return;
+    Card.dragged.parentNode.removeChild(Card.dragged);
+    Column.placeholder.before(Card.dragged);
+    Column.placeholder.remove();
   };
 };
 
