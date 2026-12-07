@@ -1,5 +1,6 @@
 import Card from "./Card.js";
 import { createElement } from '../utils/render.js';
+import boardState from "../utils/boardStorage.js";
 
 const columnsList = document.querySelector('.columns__list');
 const createColumn = document.getElementById('create_column').parentElement;
@@ -7,10 +8,23 @@ const createColumn = document.getElementById('create_column').parentElement;
 class Column {
   static placeholder = null;
 
-  constructor(name) {
+  constructor({id = crypto.randomUUID(), name, cards = []}, { persist = true } = {}) {
+    this.id = id;
     this.name = name;
-    this.cards = [];
+    this.cards = cards;
     this.#render();
+
+    if (persist) {
+      boardState.columns.push({
+        id: this.id,
+        name: this.name,
+        cards: this.cards
+      });
+    };
+
+    for (const cardData of this.cards) {
+      this.addCard(cardData, { persist: false });
+    };
   };
 
   #render() {
@@ -22,16 +36,32 @@ class Column {
     this.columnsItem = createElement('li', {className: 'columns__item'}, [this.columnContainer]);
     createColumn.before(this.columnsItem);
 
-    this.cardCreateBtn.addEventListener('click', () => this.createCard());
+    this.cardCreateBtn.addEventListener('click', () => this.newCard());
     this.columnsItem.addEventListener('dragover', (event) => this.#movePlaceholder(event));
     this.columnsItem.addEventListener('drop', (event) => this.#dropCard(event));
   };
 
-  createCard() {
+  newCard() {
     const name = prompt('New Name');
-    const card = new Card(name, this);
-    return card;
+    return this.addCard({ name }, { persist: true });
   };
+
+  addCard({ id = crypto.randomUUID(), name, isChecked = false}, { persist = true } = {}) {
+    const card = new Card({id, name, isChecked}, this);
+    
+    if (persist) {
+      const columnData = boardState.columns.find((col) => col.id === this.id);
+      if (columnData) {
+        columnData.cards.push({
+          id: card.id,
+          name: card.name,
+          isChecked: card.isChecked,
+        });
+      }
+    };
+
+    return card;
+  }
 
   #createPlaceholder() {
     return createElement('li', {className: 'placeholder'});

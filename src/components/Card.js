@@ -2,8 +2,10 @@ import { createElement } from '../utils/render.js';
 
 class Card {
   static dragged = null;
-  constructor(name, column) {
+  constructor({id = crypto.randomUUID(), name, isChecked = false}, column) {
+    this.id = id;
     this.name = name;
+    this.isChecked = isChecked;
     this.column = column;
     this.#render();
   };
