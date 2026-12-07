@@ -1,0 +1,20 @@
+{
+  "name": "domino",
+  "version": "1.0.0",
+  "description": "DOMino - веб-проект для управления проекта и организации их задач используя парадигму для управления проекта, известную как канбан. Проект представляет собой упрощенный аналог Trello, позволяющий создавать доски, распределять задачи по этапам выполнения и отслеживать текущий прогресс.",
+  "repository": {
+    "type": "git",
+    "url": "git@github-study:eeranctrl/DOMino.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node backend/index.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {}
+}
